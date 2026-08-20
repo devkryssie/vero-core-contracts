@@ -142,10 +142,6 @@ impl VeroContract {
         reputation::get_reputation(&env, &guardian)
     }
 
-    pub fn calculate_voting_power(env: Env, guardian: Address) -> Option<u64> {
-        reputation::calculate_voting_power(&env, &guardian)
-    }
-
     pub fn lock_tokens(env: Env, guardian: Address, amount: i128) -> Result<(), ContractError> {
         validate_address(&env, &guardian)?;
         logic::lock_tokens(&env, guardian, amount)
